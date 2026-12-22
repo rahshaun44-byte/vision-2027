@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2027 — Proof, Not Promises. | Deadstop Vision Board</title>
+  <meta name="description" content="An interactive, local-first 2027 vision board built with ChatGPT for the Handshake × OpenAI 2027 Vision Board Challenge. Every goal pairs a visual scene with a falsifiable proof check." />
+  <meta property="og:title" content="2027 — Proof, Not Promises." />
+  <meta property="og:description" content="Building accountable infrastructure for local-first AI agents. Interactive Proof Gate, draggable canvas, Remix mode, and 1-click wallpaper export." />
+  <meta property="og:image" content="assets/handshake-cover-2027.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2027 — Proof, Not Promises." />
+  <meta name="twitter:description" content="Interactive 2027 vision board built with ChatGPT — every goal paired with a Proof Check." />
+  <meta name="twitter:image" content="assets/handshake-cover-2027.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Masthead -->
+    <header class="masthead-bar">
+      <div class="masthead-brand">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>DEADSTOP &nbsp;/&nbsp; OPEN SOURCE &nbsp;/&nbsp; APACHE-2.0</span>
+      </div>
+      <div class="masthead-meta">
+        <span>Handshake × OpenAI 2027 Vision Board</span>
+        <span>Zero Telemetry · Local-First</span>
+      </div>
+    </header>
+
+    <!-- Cover Composition -->
+    <section class="cover" aria-labelledby="cover-title">
+      <div>
+        <p class="cover-eyebrow">Editorial Vision Board · 2027 Edition</p>
+        <h1 class="cover-year" id="cover-title">2027</h1>
+        <p class="cover-kicker">Proof, Not Promises.</p>
+        <p class="cover-subtitle">Building accountable infrastructure for local-first AI agents. Every goal on this board pairs a scene with a concrete check you can verify.</p>
+        <div class="cover-actions">
+          <a href="#vision-board" class="btn btn-primary">Explore the Vision ↓</a>
+          <button type="button" class="btn" id="btn-hero-inspect">Inspect the Proof →</button>
+          <button type="button" class="btn btn-ghost" id="btn-open-chatgpt">Built with ChatGPT</button>
+        </div>
+      </div>
+
+      <figure class="cover-plate">
+        <button type="button" class="plate-button" data-lightbox-src="assets/vision-2027-chatgpt.jpg" data-lightbox-caption="2027 Vision Board · Key Visual Plate (ChatGPT)" aria-label="Open full-size 2027 vision artwork">
+          <img src="assets/vision-2027-chatgpt.jpg" alt="Architectural illustration for 2027 Vision Board showing a brass 2027 emblem connected by emerald pathways to developer tooling, audit documentation, community release, and open-source verification modules" />
+          <span class="plate-zoom-hint">View Artwork ↗</span>
+        </button>
+        <figcaption>
+          <span>Co-created in ChatGPT · Editorial Key Visual (16:9)</span>
+          <span>Click to inspect full plate</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- Interactive Toolbar -->
+    <nav class="toolbar" id="vision-board" aria-label="Vision board controls">
+      <div class="toolbar-group">
+        <div class="segmented" role="group" aria-label="Board view">
+          <button type="button" class="btn is-active" data-view="grid" aria-pressed="true">Editorial Grid</button>
+          <button type="button" class="btn" data-view="canvas" aria-pressed="false">Freeform Canvas</button>
+          <button type="button" class="btn" data-view="phone" aria-pressed="false">Phone Preview</button>
+        </div>
+        <button type="button" class="btn btn-active" id="btn-toggle-proofs" aria-pressed="true">Proof Checks: On</button>
+        <button type="button" class="btn" id="btn-toggle-remix" aria-pressed="false">Remix / Edit</button>
+      </div>
+
+      <div class="toolbar-group">
+        <button type="button" class="btn btn-sm" id="btn-export-desktop">Export 16:9 PNG</button>
+        <button type="button" class="btn btn-sm" id="btn-export-phone">Export 9:16 Wallpaper</button>
+        <button type="button" class="btn btn-sm" id="btn-toggle-theme" aria-label="Switch color theme">Theme: Obsidian</button>
+      </div>
+    </nav>
+
+    <!-- Remix Bar (shown in Remix Mode) -->
+    <div class="remix-bar" role="region" aria-label="Remix controls">
+      <span><strong>Make Yours (Local Only):</strong> Edit any tile, upload your own photo, or add a new 2027 goal. Everything saves in your browser's <code>localStorage</code>.</span>
+      <div class="remix-actions">
+        <button type="button" class="btn btn-sm" id="btn-add-tile">+ Add Tile</button>
+        <button type="button" class="btn btn-sm" id="btn-export-json">Export JSON</button>
+        <label class="btn btn-sm" for="input-import-json" style="cursor:pointer;">Import JSON</label>
+        <input type="file" id="input-import-json" accept="application/json" class="sr-only" />
+        <button type="button" class="btn btn-sm" id="btn-reset-board">Reset Board</button>
+      </div>
+    </div>
+
+    <!-- Canvas Controls (shown in Freeform Canvas Mode) -->
+    <div class="canvas-controls">
+      <span>Drag any card to rearrange your 2027 workspace. Positions save locally in your browser.</span>
+      <button type="button" class="btn btn-sm" id="btn-reset-positions">Reset Positions</button>
+    </div>
+
+    <!-- Bento / Canvas Container -->
+    <main class="board-wrap">
+      <div class="bento-grid" id="board-grid">
+
+        <!-- TILE 03 — HERO 2×2: No Record, No Execution -->
+        <article class="tile tile-hero" data-tile-id="03">
+          <div>
+            <div class="tile-head">
+              <span class="tile-tag">03 / EXECUTION GATE</span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span class="tile-status is-verified">Core Principle</span>
+                <button type="button" class="btn btn-sm tile-edit-btn" data-edit-tile="03">Edit</button>
+              </div>
+            </div>
+            <h2 class="tile-title" data-field="title">No Record, No Execution</h2>
+            <p class="tile-mantra" data-field="mantra">Write the receipt before the action runs.</p>
+          </div>
+
+          <!-- Tile 03 Editorial Plate -->
+          <button type="button" class="tile-media tile-media--hero" data-lightbox-src="assets/tile-03-proof-gate.jpg" data-lightbox-caption="Tile 03 · No Record, No Execution (ChatGPT Editorial Plate)" aria-label="View Tile 03 Proof Gate artwork full size">
+            <img src="assets/tile-03-proof-gate.jpg" alt="Interlocking emerald glass and brushed brass chain passing through a glowing brass gateway representing No Record, No Execution" />
+            <span class="tile-media-tag">Inspect Plate ↗</span>
+          </button>
+
+          <!-- Architectural Proof Gate SVG -->
+          <div class="proof-gate-diagram" id="proof-gate-diagram">
+            <svg class="proof-gate-svg" viewBox="0 0 640 166" role="img" aria-label="Architectural diagram of the Deadstop Proof Gate: emerald start line into journal receipt block, brass conduit into mechanical gate, and verification check badge.">
+              <defs>
+                <linearGradient id="brassGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#C5A46D" stop-opacity="0.55" />
+                  <stop offset="100%" stop-color="#C5A46D" stop-opacity="1" />
+                </linearGradient>
+              </defs>
+              <!-- Subtle grid hairlines -->
+              <line x1="20" y1="83" x2="620" y2="83" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="3 5" />
+
+              <!-- Emerald entry line -->
+              <circle cx="34" cy="83" r="6" fill="#63C995" />
+              <line class="pg-flow-line" x1="40" y1="83" x2="112" y2="83" stroke="#63C995" stroke-width="2.5" stroke-linecap="round" />
+
+              <!-- Stage 01: Receipt block -->
+              <rect x="112" y="42" width="128" height="82" rx="12" fill="none" stroke="#C5A46D" stroke-width="1.6" />
+              <rect x="128" y="59" width="42" height="5" rx="2.5" fill="#63C995" />
+              <rect x="128" y="72" width="90" height="4" rx="2" fill="currentColor" fill-opacity="0.45" />
+              <rect x="128" y="83" width="76" height="4" rx="2" fill="currentColor" fill-opacity="0.3" />
+              <rect x="128" y="94" width="60" height="4" rx="2" fill="#C5A46D" fill-opacity="0.7" />
+              <text x="176" y="143" text-anchor="middle" fill="#A4AAA1" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.2">01 RECEIPT</text>
+
+              <!-- Brass conduit -->
+              <line class="pg-flow-line pg-conduit" x1="240" y1="83" x2="342" y2="83" stroke="url(#brassGrad)" stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="291" cy="83" r="14" fill="#101311" stroke="#C5A46D" stroke-width="1.4" />
+              <path d="M291 75l6 3v5c0 4-2.5 6.8-6 8.2-3.5-1.4-6-4.2-6-8.2v-5l6-3z" fill="none" stroke="#C5A46D" stroke-width="1.4" />
+              <text x="291" y="143" text-anchor="middle" fill="#A4AAA1" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.2">02 POLICY</text>
+
+              <!-- Mechanical Gate -->
+              <g>
+                <rect x="342" y="34" width="12" height="22" rx="3" fill="#343D36" />
+                <rect x="342" y="110" width="12" height="22" rx="3" fill="#343D36" />
+                <rect class="pg-door-top" x="345" y="56" width="6" height="27" rx="2" fill="#C5A46D" />
+                <rect class="pg-door-bottom" x="345" y="83" width="6" height="27" rx="2" fill="#C5A46D" />
+              </g>
+              <line class="pg-flow-line pg-conduit" x1="354" y1="83" x2="438" y2="83" stroke="#C5A46D" stroke-width="2" stroke-linecap="round" />
+              <text x="396" y="143" text-anchor="middle" fill="#A4AAA1" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.2">03 GATE</text>
+
+              <!-- Verification Check Badge -->
+              <g class="pg-check-group">
+                <circle class="pg-badge-glow" cx="520" cy="83" r="40" fill="none" stroke="#63C995" stroke-opacity="0.22" stroke-width="1.5" />
+                <circle cx="520" cy="83" r="28" fill="rgba(99,201,149,0.14)" stroke="#63C995" stroke-width="2" />
+                <path d="M508 83.5l8 8 16-17" fill="none" stroke="#63C995" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                <text x="520" y="143" text-anchor="middle" fill="#63C995" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.2">VERIFIED</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="proof-gate-cta-row">
+            <button type="button" class="btn btn-green" id="btn-inspect-proof" aria-expanded="false" aria-controls="proof-gate-panel">
+              Inspect the Proof →
+            </button>
+            <span style="font-size:11.5px;color:var(--ink-muted);" id="proof-gate-status-label">Click to inspect the 3 fail-closed stages</span>
+          </div>
+
+          <!-- Expandable Interactive Proof Gate Panel -->
+          <div class="proof-gate-panel" id="proof-gate-panel" hidden>
+            <div class="scenario-pills" role="group" aria-label="Proof Gate scenarios">
+              <button type="button" class="btn btn-sm btn-active" data-scenario="allow">Run Allowed Call</button>
+              <button type="button" class="btn btn-sm" data-scenario="deny">Simulate Denied Call</button>
+              <button type="button" class="btn btn-sm" data-scenario="journal_fail">Simulate Unwritable Journal</button>
+            </div>
+
+            <div class="stages-list" id="stages-list">
+              <div class="stage-item" data-stage="1">
+                <span class="stage-num">01</span>
+                <div>
+                  <div class="stage-title">Receipt — Journal record persisted</div>
+                  <div class="stage-desc">Writes an INTENT entry to a hash-chained journal before execution. <a href="https://github.com/rahshaun44-byte/deadstop#4-demonstrations" target="_blank" rel="noopener noreferrer">Evidence ↗</a></div>
+                </div>
+                <span class="stage-state">Ready</span>
+              </div>
+              <div class="stage-item" data-stage="2">
+                <span class="stage-num">02</span>
+                <div>
+                  <div class="stage-title">Policy — Execution decision evaluated</div>
+                  <div class="stage-desc">Checks the tool call against a default-deny policy (fail-closed if unavailable). <a href="https://github.com/rahshaun44-byte/deadstop#3-how-it-works" target="_blank" rel="noopener noreferrer">Evidence ↗</a></div>
+                </div>
+                <span class="stage-state">Ready</span>
+              </div>
+              <div class="stage-item" data-stage="3">
+                <span class="stage-num">03</span>
+                <div>
+                  <div class="stage-title">Gate — Authorized action proceeds</div>
+                  <div class="stage-desc">Opens only when receipt and policy both pass; otherwise stays closed. <a href="https://github.com/rahshaun44-byte/deadstop" target="_blank" rel="noopener noreferrer">Repo ↗</a></div>
+                </div>
+                <span class="stage-state">Ready</span>
+              </div>
+            </div>
+
+            <div class="receipt-readout" id="receipt-readout">
+              sha256: waiting to run scenario…
+            </div>
+
+            <div class="verdict-banner" id="verdict-banner">
+              <span id="verdict-text">Choose a scenario above to test the gate.</span>
+              <span class="verdict-quote" id="verdict-quote"></span>
+            </div>
+
+            <p class="honesty-note">
+              Illustrative client-side model of Deadstop's fail-closed design, not a claim that any live deployment has passed a full security assessment.
+            </p>
+          </div>
+
+          <div class="tile-proof">
+            <span class="proof-label">2027 Proof Check</span>
+            <p data-field="proof">Signed journal checkpoints (<code>deadstop-checkpoint/1</code>) and pre-execution INTENT receipts adopted as standard practice across every Deadstop workflow.</p>
+          </div>
+        </article>
+
+        <!-- TILE 01 — 2×1: Developer Adoption -->
+        <article class="tile" data-tile-id="01">
+          <div>
+            <div class="tile-head">
+              <span class="tile-tag">01 / DEVELOPER ADOPTION</span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span class="tile-status is-target">2027 Goal</span>
+                <button type="button" class="btn btn-sm tile-edit-btn" data-edit-tile="01">Edit</button>
+              </div>
+            </div>
+            <h2 class="tile-title" data-field="title">Default-Deny Becomes Normal</h2>
+            <p class="tile-mantra" data-field="mantra">Give AI agents permission to act. Not permission to do anything.</p>
+          </div>
+
+          <button type="button" class="tile-media tile-media--wide" data-lightbox-src="assets/tile-01-developer-gate.jpg" data-lightbox-caption="Tile 01 · Developer Adoption (ChatGPT Editorial Plate)" aria-label="View Tile 01 developer workstation artwork full size">
+            <img src="assets/tile-01-developer-gate.jpg" alt="Software developer at a sunrise workstation watching an AI agent tool call pass through an emerald and amber approval gate" />
+            <span class="tile-media-tag">Inspect Plate ↗</span>
+          </button>
+
+          <div class="tile-proof">
+            <span class="proof-label">2027 Proof Check</span>
+            <p data-field="proof">Everyday developers running Deadstop locally in front of MCP servers (<code>deadstop wrap</code>) and coding agents with default-deny policies.</p>
+          </div>
+
+          <div class="tile-footer">
+            <span style="color:var(--ink-muted);">MCP stdio proxy &amp; Claude Code hook</span>
+            <a class="tile-link" href="https://rahshaun44-byte.github.io/deadstop-site/" target="_blank" rel="noopener noreferrer">deadstop-site ↗</a>
+          </div>
+        </article>
+
+        <!-- TILE 02 — 1×1: Independent Verification -->
+        <article class="tile" data-tile-id="02">
+          <div>
+            <div class="tile-head">
+              <span class="tile-tag">02 / AUDIT</span>
+              <button type="button" class="btn btn-sm tile-edit-btn" data-edit-tile="02">Edit</button>
+            </div>
+            <h2 class="tile-title" data-field="title">Independent Verification</h2>
+            <p class="tile-mantra" data-field="mantra">If it hasn't been independently tested, don't put it on the badge.</p>
+          </div>
+
+          <div class="tile-proof">
+            <span class="proof-label">2027 Proof Check</span>
+            <p data-field="proof">Expand beyond ChalkBadger <code>ASSAY-2026-0001</code> (<code>deadstop wrap</code> on <code>v0.1.4</code>) to independent reproducible checks covering hooks, journals, and signed checkpoints.</p>
+          </div>
+
+          <div class="tile-footer">
+            <span class="tile-status is-verified">Assay v0.1.4</span>
+            <a class="tile-link" href="https://assay.chalkbadger.com/assays/ASSAY-2026-0001/" target="_blank" rel="noopener noreferrer">ASSAY-0001 ↗</a>
+          </div>
+        </article>
+
+        <!-- TILE 04 — 1×1: Open Source Release -->
+        <article class="tile" data-tile-id="04">
+          <div>
+            <div class="tile-head">
+              <span class="tile-tag">04 / RELEASE</span>
+              <button type="button" class="btn btn-sm tile-edit-btn" data-edit-tile="04">Edit</button>
+            </div>
+            <h2 class="tile-title" data-field="title">Community Release v1.0</h2>
+            <p class="tile-mantra" data-field="mantra">Built in the open. Checkable by anyone.</p>
+          </div>
+
+          <button type="button" class="tile-media tile-media--compact" data-lightbox-src="assets/vision-2027-chatgpt.jpg" data-lightbox-caption="Tile 04 · Open Source Community Release (ChatGPT Editorial Plate)" aria-label="View Tile 04 open source release artwork full size">
+            <img src="assets/vision-2027-chatgpt.jpg" alt="Brass 2027 open source community release emblem and modular verification icons" />
+            <span class="tile-media-tag">Inspect Plate ↗</span>
+          </button>
+
+          <div class="tile-proof">
+            <span class="proof-label">2027 Proof Check</span>
+            <p data-field="proof">Deadstop <code>v1.0</code> shipped under Apache-2.0 with external policy packs, clear scope captions, and zero cloud telemetry.</p>
+          </div>
+
+          <div class="tile-footer">
+            <span class="tile-status is-target">Apache-2.0</span>
+            <a class="tile-link" href="https://github.com/rahshaun44-byte/deadstop" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+
+        <!-- TILE 05 — 2×1: 60-Second Verification -->
+        <article class="tile" data-tile-id="05">
+          <div>
+            <div class="tile-head">
+              <span class="tile-tag">05 / 60-SECOND VERIFICATION</span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <button type="button" class="btn btn-sm" id="btn-replay-demo">Replay 3-Act Check</button>
+                <button type="button" class="btn btn-sm tile-edit-btn" data-edit-tile="05">Edit</button>
+              </div>
+            </div>
+            <h2 class="tile-title" data-field="title">Reproducible Demos</h2>
+            <p class="tile-mantra" data-field="mantra">Show the check failing, then show it holding.</p>
+          </div>
+
+          <div class="terminal-card" aria-label="Deadstop 3-act demo verification output">
+            <div class="terminal-bar">
+              <span><span class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></span>demo/run_demo.sh</span>
+              <span>offline · zero egress</span>
+            </div>
+            <div class="terminal-body" id="terminal-body">
+              <div class="term-line"><span class="term-cmd">$</span><span>bash demo/run_demo.sh</span></div>
+              <div class="term-line"><span class="term-pass">PASS</span><span>Act 1: ../ traversal &amp; symlink blocked before reaching server</span></div>
+              <div class="term-line"><span class="term-pass">PASS</span><span>Act 2: INTENT journaled before run; unwritable journal refused</span></div>
+              <div class="term-line"><span class="term-pass">PASS</span><span>Act 3: full rewrite detected against signed deadstop-checkpoint/1</span></div>
+            </div>
+          </div>
+
+          <div class="tile-proof">
+            <span class="proof-label">2027 Proof Check</span>
+            <p data-field="proof">Anyone can clone the repo and reproduce every public claim offline in under 60 seconds.</p>
+          </div>
+        </article>
+
+        <!-- TILE 06 — 2×1: Discipline Over Distraction -->
+        <article class="tile" data-tile-id="06">
+          <div>
+            <div class="tile-head">
+              <span class="tile-tag">06 / SUSTAINABLE ENGINEERING</span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span class="tile-status is-target">Cadence</span>
+                <button type="button" class="btn btn-sm tile-edit-btn" data-edit-tile="06">Edit</button>
+              </div>
+            </div>
+            <h2 class="tile-title" data-field="title">Discipline Over Distraction</h2>
+            <p class="tile-mantra" data-field="mantra">Linear discipline while the hype stays exponential.</p>
+          </div>
+
+          <div class="tile-svg-wrap" aria-hidden="true">
+            <svg viewBox="0 0 460 72" fill="none">
+              <line x1="20" y1="54" x2="440" y2="54" stroke="#343D36" stroke-width="1.5" />
+              <!-- Quiet exponential background curve -->
+              <path d="M20 52 Q260 50 436 8" stroke="#A4AAA1" stroke-opacity="0.32" stroke-width="1.5" stroke-dasharray="4 4" />
+              <!-- Calm linear disciplined line -->
+              <line x1="20" y1="48" x2="436" y2="26" stroke="#C5A46D" stroke-width="2.2" />
+              <!-- Monthly milestone ticks -->
+              <circle cx="80" cy="45" r="3.5" fill="#63C995" />
+              <circle cx="150" cy="41" r="3.5" fill="#63C995" />
+              <circle cx="220" cy="37" r="3.5" fill="#63C995" />
+              <circle cx="290" cy="33.5" r="3.5" fill="#C5A46D" />
+              <circle cx="360" cy="30" r="3.5" fill="#C5A46D" />
+              <circle cx="430" cy="26.3" r="4.5" fill="#F2F0E8" stroke="#63C995" stroke-width="1.6" />
+              <text x="20" y="20" fill="#A4AAA1" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="1">CALM CADENCE · ONE VERIFIED MILESTONE AT A TIME</text>
+            </svg>
+          </div>
+
+          <div class="tile-proof">
+            <span class="proof-label">2027 Proof Check</span>
+            <p data-field="proof">Ship steady, documented monthly releases — keeping local-first engineering inspectable, honest, and sustainable outside the hype cycle.</p>
+          </div>
+        </article>
+
+      </div>
+    </main>
+
+    <!-- Phone Preview Stage -->
+    <section class="phone-stage" aria-label="9:16 Phone lock-screen wallpaper preview">
+      <div class="phone-bezel">
+        <div class="phone-screen">
+          <div class="phone-notch" aria-hidden="true"></div>
+          <div class="phone-clock">
+            <div class="phone-date">Friday, January 1, 2027</div>
+            <div class="phone-time">9:41</div>
+          </div>
+          <img class="phone-art" src="assets/vision-2027-chatgpt.jpg" alt="" />
+          <div class="phone-kicker">Proof, Not Promises.</div>
+          <h3 class="phone-title">2027 Vision Board</h3>
+          <ul class="phone-list" id="phone-list">
+            <li><span class="num">03</span><span>No Record, No Execution — receipt before action.</span></li>
+            <li><span class="num">01</span><span>Default-deny gates in front of AI agents.</span></li>
+            <li><span class="num">02</span><span>Independent assays before every badge.</span></li>
+            <li><span class="num">04</span><span>Deadstop v1.0 community ship day.</span></li>
+            <li><span class="num">05</span><span>Offline checks verified in 60 seconds.</span></li>
+            <li><span class="num">06</span><span>Linear discipline while hype stays loud.</span></li>
+          </ul>
+          <div class="phone-mantra">Evidence precedes authority.</div>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" id="btn-export-phone-preview">Download 9:16 Wallpaper PNG</button>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <p class="footer-pills">Build locally. &nbsp; Enforce policy. &nbsp; Preserve evidence. &nbsp; Verify independently.</p>
+      <p class="footer-quote">Don't sell trust. Build evidence.</p>
+      <div class="footer-links">
+        <a href="https://github.com/rahshaun44-byte/deadstop" target="_blank" rel="noopener noreferrer">Deadstop (Apache-2.0)</a>
+        <a href="https://assay.chalkbadger.com/assays/ASSAY-2026-0001/" target="_blank" rel="noopener noreferrer">ChalkBadger ASSAY-2026-0001</a>
+        <a href="https://rahshaun44-byte.github.io/deadstop-site/" target="_blank" rel="noopener noreferrer">Product Page</a>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-footer-chatgpt">About &amp; ChatGPT Workflow</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal: Built with ChatGPT -->
+  <div class="modal-backdrop" id="modal-chatgpt" hidden role="dialog" aria-modal="true" aria-labelledby="modal-chatgpt-title">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <p class="cover-eyebrow" style="margin-bottom:4px;">Transparency · Handshake × OpenAI Challenge</p>
+          <h2 id="modal-chatgpt-title">Built with ChatGPT</h2>
+        </div>
+        <button type="button" class="btn btn-sm" data-close-modal="modal-chatgpt" aria-label="Close modal">Close</button>
+      </div>
+      <p style="margin-top:0;color:var(--ink-muted);">
+        This 2027 Vision Board was co-created on a free ChatGPT account — using text design sessions for architecture and spending image generation deliberately on one high-impact editorial key visual:
+      </p>
+      <ul class="info-list">
+        <li><strong>Bento Grid Hierarchy:</strong> 4-column editorial layout anchoring Tile 03 (<em>No Record, No Execution</em>) at 2×2 with supporting tiles scaled around it.</li>
+        <li><strong>Color &amp; Typography System:</strong> Deep obsidian (<code>#101311</code>), surface slate (<code>#1A201D</code>), warm paper ink (<code>#F2F0E8</code>), brushed brass (<code>#C5A46D</code>), and emerald (<code>#63C995</code>), pairing <em>Newsreader</em> serif display headings with <em>IBM Plex Sans</em> body copy.</li>
+        <li><strong>Signature UX Interaction:</strong> The interactive <em>Proof Gate</em> (Receipt → Policy → Gate) lets visitors trigger allowed, denied, and unwritable-journal scenarios right in the browser.</li>
+        <li><strong>Hero Artwork (3 Editorial Plates):</strong> Three bespoke editorial visuals — <code>vision-2027-chatgpt.jpg</code> (cover &amp; Tile 04), <code>tile-03-proof-gate.jpg</code> (Tile 03 hero chain &amp; brass gate), and <code>tile-01-developer-gate.jpg</code> (Tile 01 sunrise workstation) — were generated directly in ChatGPT.</li>
+        <li><strong>Wording Discipline:</strong> Deadstop statements stay bounded to verifiable behavior (<code>deadstop wrap</code> assay scope clearly noted; zero absolute security claims).</li>
+      </ul>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" data-close-modal="modal-chatgpt">Back to Board</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Tile (Remix Mode) -->
+  <div class="modal-backdrop" id="modal-edit" hidden role="dialog" aria-modal="true" aria-labelledby="modal-edit-title">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <p class="cover-eyebrow" style="margin-bottom:4px;">Remix Mode · Stored Locally Only</p>
+          <h2 id="modal-edit-title">Edit Vision Tile</h2>
+        </div>
+        <button type="button" class="btn btn-sm" data-close-modal="modal-edit" aria-label="Close modal">Close</button>
+      </div>
+      <form id="form-edit-tile" class="form-grid">
+        <input type="hidden" id="edit-tile-id" />
+        <div class="form-field">
+          <label for="edit-tile-tag">Tag (shown on new tiles)</label>
+          <input type="text" id="edit-tile-tag" maxlength="32" placeholder="e.g. 07 / HEALTH" />
+        </div>
+        <div class="form-field">
+          <label for="edit-tile-title">Headline</label>
+          <input type="text" id="edit-tile-title" maxlength="64" required />
+        </div>
+        <div class="form-field">
+          <label for="edit-tile-mantra">One-line mantra</label>
+          <input type="text" id="edit-tile-mantra" maxlength="120" required />
+        </div>
+        <div class="form-field">
+          <label for="edit-tile-proof">2027 Proof Check (how you'll know it's real)</label>
+          <textarea id="edit-tile-proof" maxlength="260" required></textarea>
+        </div>
+        <div class="form-field">
+          <label for="edit-tile-image">Optional custom image (stored locally in your browser)</label>
+          <input type="file" id="edit-tile-image" accept="image/*" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-edit">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Tile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Lightbox -->
+  <div class="modal-backdrop" id="modal-lightbox" hidden role="dialog" aria-modal="true" aria-label="Full-resolution 2027 Vision Board artwork">
+    <div class="modal modal-wide">
+      <div class="modal-header" style="margin-bottom:10px;">
+        <span id="lightbox-caption" style="font-size:12px;color:var(--ink-muted);letter-spacing:0.08em;text-transform:uppercase;">ChatGPT Editorial Key Visual · 16:9</span>
+        <button type="button" class="btn btn-sm" data-close-modal="modal-lightbox">Close</button>
+      </div>
+      <img class="lightbox-img" id="lightbox-img" src="assets/vision-2027-chatgpt.jpg" alt="Full-size 2027 Vision Board illustration generated in ChatGPT" />
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
